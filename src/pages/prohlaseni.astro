@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout title="Tady a Teď – Prohlášení klienta">
+    <section class="section">
+        <div class="content">
+            <h1 class="title">Prohlášení klienta</h1>
+            <p>Vyplněním formuláře potvrzujete, že jste se před tetováním seznámili s jeho průběhem a možnými riziky. Odeslané prohlášení se uloží mezi zabezpečené formulářové odpovědi studia.</p>
+            <form name="prohlaseni-klienta" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="prohlaseni-klienta" />
+                <p class="hidden"><label>Nechte toto pole prázdné <input name="bot-field" /></label></p>
+                <label>Jméno a příjmení<input name="jmeno" autocomplete="name" required /></label>
+                <label>E-mail<input type="email" name="email" autocomplete="email" required /></label>
+                <label>Telefon<input type="tel" name="telefon" autocomplete="tel" required /></label>
+                <label>Datum narození<input type="date" name="datum_narozeni" required /></label>
+                <label>Popis plánovaného tetování<textarea name="popis_tetovani" rows="4" required></textarea></label>
+                <label class="consent"><input type="checkbox" name="souhlas" required /> Potvrzuji, že jsem pravdivě uvedl/a všechny podstatné informace o svém zdravotním stavu, rozumím možným rizikům tetování a souhlasím s jeho provedením.</label>
+                <label class="consent"><input type="checkbox" name="zpracovani_udaju" required /> Souhlasím se zpracováním uvedených údajů za účelem evidence tohoto prohlášení.</label>
+                <button type="submit">Odeslat prohlášení</button>
+            </form>
+        </div>
+        <img class="contentBg" src="/tattoo-bg.jpeg" alt="" />
+    </section>
+</Layout>
+
+<style>
+    form { display: grid; gap: 18px; margin-top: 28px; }
+    label { display: grid; gap: 6px; font-weight: 700; }
+    input, textarea { width: 100%; padding: 10px; border: 1px solid var(--text-color); font: inherit; font-weight: 400; }
+    .consent { grid-template-columns: auto 1fr; align-items: start; font-weight: 400; }
+    .consent input { width: auto; margin-top: 5px; }
+    button { width: fit-content; padding: 12px 22px; border: 0; background: var(--main-color); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .hidden { display: none; }
+</style>

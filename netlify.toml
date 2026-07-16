@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "https://inkhouse.cz/*"
+  to = "https://tetovanited.cz/:splat"
+  status = 301
+  force = true
