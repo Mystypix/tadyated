@@ -28,4 +28,3 @@ text: >
   tetování může klient využít do 3 měsíců od jeho provedení. Tetování  je možné
   opravit nejdříve za měsíc po jeho provedení, kdy je již kůže zcela zahojená.
 ---
-

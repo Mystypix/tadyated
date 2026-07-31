@@ -126,4 +126,3 @@ items:
       v minulosti s nějakou podobnou alergickou reakcí na kovy setkal/a, tak se
       vyhni barevným odstínům, v černé barvě žádné takové alergeny nejsou.
 ---
-

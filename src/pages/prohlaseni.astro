@@ -1,35 +1,26 @@
 ---
-import Layout from '../layouts/Layout.astro'
+import Layout from '../layouts/Layout.astro';
 ---
-
 <Layout title="Tady a Teď – Prohlášení klienta">
-    <section class="section">
-        <div class="content">
-            <h1 class="title">Prohlášení klienta</h1>
-            <p>Vyplněním formuláře potvrzujete, že jste se před tetováním seznámili s jeho průběhem a možnými riziky. Odeslané prohlášení se uloží mezi zabezpečené formulářové odpovědi studia.</p>
-            <form name="prohlaseni-klienta" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-                <input type="hidden" name="form-name" value="prohlaseni-klienta" />
-                <p class="hidden"><label>Nechte toto pole prázdné <input name="bot-field" /></label></p>
-                <label>Jméno a příjmení<input name="jmeno" autocomplete="name" required /></label>
-                <label>E-mail<input type="email" name="email" autocomplete="email" required /></label>
-                <label>Telefon<input type="tel" name="telefon" autocomplete="tel" required /></label>
-                <label>Datum narození<input type="date" name="datum_narozeni" required /></label>
-                <label>Popis plánovaného tetování<textarea name="popis_tetovani" rows="4" required></textarea></label>
-                <label class="consent"><input type="checkbox" name="souhlas" required /> Potvrzuji, že jsem pravdivě uvedl/a všechny podstatné informace o svém zdravotním stavu, rozumím možným rizikům tetování a souhlasím s jeho provedením.</label>
-                <label class="consent"><input type="checkbox" name="zpracovani_udaju" required /> Souhlasím se zpracováním uvedených údajů za účelem evidence tohoto prohlášení.</label>
-                <button type="submit">Odeslat prohlášení</button>
-            </form>
-        </div>
-        <img class="contentBg" src="/tattoo-bg.jpeg" alt="" />
-    </section>
+  <section class="section"><div class="content formContent">
+    <img class="formLogo" src="/logo.png" alt="Tady a Teď" />
+    <div class="formHeader"><h1 class="title" data-i18n="title">Prohlášení klienta</h1><button class="language" id="language" type="button">English</button></div>
+    <div id="ageGate"><p data-i18n="ageQuestion">Je vám 18 let nebo více?</p><div class="ageButtons"><button type="button" data-age="yes" data-i18n="yes">Ano, je mi 18+</button><button type="button" data-age="no" class="secondary" data-i18n="no">Ne</button></div><p class="minorMessage" id="minorMessage" hidden data-i18n="minorMessage">Pro elektronické prohlášení musíte být plnoletí. Pokud je vám méně než 18 let, přineste prosím formulář pro nezletilé podepsaný zákonným zástupcem.</p></div>
+    <form id="statementForm" name="prohlaseni-klienta" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="prohlaseni-klienta" /><p class="hidden"><label>Nechte prázdné <input name="bot-field" /></label></p>
+      <div class="fields"><label><span data-i18n="firstName">Jméno</span><input name="jmeno" autocomplete="given-name" required /></label><label><span data-i18n="lastName">Příjmení</span><input name="prijmeni" autocomplete="family-name" required /></label><label><span data-i18n="email">E-mail</span><input type="email" name="email" autocomplete="email" required /></label><label><span data-i18n="phone">Telefon</span><input type="tel" name="telefon" autocomplete="tel" required /></label><label><span data-i18n="birthDate">Datum narození</span><input type="date" name="datum_narozeni" required /></label><label><span data-i18n="placement">Umístění tetování</span><input name="umisteni_tetovani" required /></label><label><span data-i18n="today">Dnešní datum</span><input type="date" name="datum" id="today" required /></label><label><span data-i18n="artist">Tatérka</span><select name="taterka" required><option value="" data-i18n="chooseArtist">Vyberte tatérku</option><option value="sarka">Šárka Š. (Šárka.ink)</option><option value="jana-k">Jana K. (Ink.Art.by.Jana)</option><option value="jana-s">Jana S. (Jana_Slusarčíková_Ink)</option><option value="misa">Míša D. (Dowey.ink)</option><option value="bara">Bára T. (Vili.ink)</option><option value="verca">Verča B. (Vbaron.tattoo)</option><option value="monika">Monika N. (Monane_tattoo)</option><option value="karin">Karin V. (Varholy)</option><option value="karolina">Karolína R. (kaya_karolina_tattoo)</option></select></label></div>
+      <label class="consent"><input type="checkbox" name="prohlaseni" required /><span data-i18n="consent">Odesláním tohoto formuláře souhlasím s výše uvedeným a prohlašuji, že vyplněné údaje jsou pravdivé.</span></label><button type="submit" data-i18n="submit">Odeslat</button><p id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div><img class="contentBg" src="/tattoo-bg.jpeg" alt="" /></section>
 </Layout>
-
+<script>
+  const translations = { cs: { title: 'Prohlášení klienta', ageQuestion: 'Je vám 18 let nebo více?', yes: 'Ano, je mi 18+', no: 'Ne', minorMessage: 'Pro elektronické prohlášení musíte být plnoletí. Pokud je vám méně než 18 let, přineste prosím formulář pro nezletilé podepsaný zákonným zástupcem.', firstName: 'Jméno', lastName: 'Příjmení', email: 'E-mail', phone: 'Telefon', birthDate: 'Datum narození', placement: 'Umístění tetování', today: 'Dnešní datum', artist: 'Tatérka', chooseArtist: 'Vyberte tatérku', consent: 'Odesláním tohoto formuláře souhlasím s výše uvedeným a prohlašuji, že vyplněné údaje jsou pravdivé.', submit: 'Odeslat' }, en: { title: 'Client declaration', ageQuestion: 'Are you 18 years old or older?', yes: 'Yes, I am 18+', no: 'No', minorMessage: 'You must be of legal age to use the electronic declaration. If you are under 18, please bring the minor consent form signed by your legal guardian.', firstName: 'First name', lastName: 'Last name', email: 'Email', phone: 'Phone', birthDate: 'Date of birth', placement: 'Tattoo placement', today: 'Today’s date', artist: 'Tattoo artist', chooseArtist: 'Choose an artist', consent: 'By submitting this form, I agree with the above and declare that the information I provided is true.', submit: 'Submit' } };
+  let language = 'cs'; const form = document.querySelector('#statementForm'); const status = document.querySelector('#formStatus');
+  document.querySelector('#today').value = new Date().toLocaleDateString('en-CA');
+  document.querySelectorAll('[data-age]').forEach((button) => button.addEventListener('click', () => { const adult = button.dataset.age === 'yes'; form.hidden = !adult; document.querySelector('#minorMessage').hidden = adult; }));
+  document.querySelector('#language').addEventListener('click', () => { language = language === 'cs' ? 'en' : 'cs'; document.documentElement.lang = language; document.querySelector('#language').textContent = language === 'cs' ? 'English' : 'Čeština'; document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = translations[language][element.dataset.i18n]; }); });
+  form.addEventListener('submit', async (event) => { event.preventDefault(); status.textContent = language === 'cs' ? 'Odesílám…' : 'Sending…'; const data = new FormData(form); try { const response = await fetch('/.netlify/functions/prohlaseni', { method: 'POST', body: data }); if (!response.ok) throw new Error(); fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() }); form.reset(); document.querySelector('#today').value = new Date().toLocaleDateString('en-CA'); status.textContent = language === 'cs' ? 'Děkujeme, prohlášení bylo odesláno.' : 'Thank you, your declaration was sent.'; } catch { status.textContent = language === 'cs' ? 'Formulář se nepodařilo odeslat. Zkuste to prosím znovu nebo nás kontaktujte e-mailem.' : 'We could not send the form. Please try again or contact us by email.'; } });
+</script>
 <style>
-    form { display: grid; gap: 18px; margin-top: 28px; }
-    label { display: grid; gap: 6px; font-weight: 700; }
-    input, textarea { width: 100%; padding: 10px; border: 1px solid var(--text-color); font: inherit; font-weight: 400; }
-    .consent { grid-template-columns: auto 1fr; align-items: start; font-weight: 400; }
-    .consent input { width: auto; margin-top: 5px; }
-    button { width: fit-content; padding: 12px 22px; border: 0; background: var(--main-color); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-    .hidden { display: none; }
+  .formContent { max-width: 720px; }.formLogo { display: block; max-width: 180px; margin: 0 auto 26px; }.formHeader { display: flex; justify-content: space-between; gap: 16px; align-items: start; }.language, .ageButtons button, form button { padding: 11px 18px; border: 0; background: var(--main-color); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }.language { background: var(--text-color); font-size: 15px; }.ageButtons { display: flex; gap: 12px; margin-top: 16px; }.ageButtons .secondary { color: var(--text-color); background: var(--secondary-color); }.minorMessage { margin-top: 20px; }.fields, form { display: grid; gap: 18px; margin-top: 28px; }.fields { grid-template-columns: repeat(2, 1fr); } label { display: grid; gap: 6px; font-weight: 700; } input, select { width: 100%; padding: 10px; border: 1px solid var(--text-color); background: #fff; font: inherit; font-weight: 400; }.consent { grid-template-columns: auto 1fr; align-items: start; font-weight: 400; }.consent input { width: auto; margin-top: 5px; }.hidden { display: none; } #formStatus { margin-top: 0; font-weight: 700; } @media (max-width: 560px) { .fields { grid-template-columns: 1fr; }.formHeader { flex-direction: column; }.language { margin-top: -20px; } }
 </style>

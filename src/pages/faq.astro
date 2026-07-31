@@ -1,25 +1,10 @@
 ---
-import { TinaMarkdown } from 'tinacms/dist/rich-text'
-import { client } from '../../tina/__generated__/client'
-import Layout from "../layouts/Layout.astro";
-const data = await client.queries.faq({ relativePath: 'faq.md' })
+import Layout from '../layouts/Layout.astro';
+const items = [
+  ['Není mi 18 let, mohu mít tetování?', 'Tetujeme klienty od 15 let. Nezletilí potřebují písemný souhlas zákonného zástupce, případně musí přijít s ním.'],
+  ['Jak se stanovuje cena?', 'Cena závisí na motivu, velikosti, umístění, náročnosti i přípravě návrhu. Pro přesnou cenu nám napište.'],
+  ['Jak se starat o tetování?', 'Po dokončení vám tatérka předá podrobný návod. Tetování udržujte čisté, vyhněte se koupání a nechte jej v klidu zahojit.'],
+  ['Bolí tetování?', 'Bolest je velmi individuální a závisí na místě na těle, velikosti motivu i aktuálním stavu klienta.'],
+];
 ---
-
-<Layout title="Tady a Teď – FAQ">
-    <section class="section">
-        <div class="content">
-            <h1 class="title">FAQ</h1>
-            <div>
-                {data.data.faq.items.map(({question, answer}) => {
-                    return (
-                        <div>
-                            <h2 class="paragraphTitle">{question}</h2>
-                            <TinaMarkdown content={answer} />
-                        </div>
-                    )
-                })}
-            </div>
-        </div>
-        <img class="contentBg" src="/faq-bg.jpeg" />
-    </section>
-</Layout>
+<Layout title="Tady a Teď – FAQ"><section class="section"><div class="content"><h1 class="title">FAQ</h1>{items.map(([question, answer]) => <div><h2 class="paragraphTitle">{question}</h2><p>{answer}</p></div>)}</div><img class="contentBg" src="/faq-bg.jpeg" alt="" /></section></Layout>
