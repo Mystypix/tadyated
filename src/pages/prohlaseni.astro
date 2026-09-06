@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { declaration, declarationVersion } from '../data/declaration.mjs';
 ---
 <Layout title="Tady a Teď – Prohlášení klienta">
   <section class="section"><div class="content formContent">
@@ -8,7 +9,20 @@ import Layout from '../layouts/Layout.astro';
     <div id="ageGate"><p data-i18n="ageQuestion">Je vám 18 let nebo více?</p><div class="ageButtons" role="radiogroup"><label class="ageOption"><input type="radio" name="age" value="yes" checked /><span data-i18n="yes">Ano, je mi 18+</span></label><label class="ageOption"><input type="radio" name="age" value="no" /><span data-i18n="no">Ne</span></label></div><p class="minorMessage" id="minorMessage" hidden data-i18n="minorMessage">Pro elektronické prohlášení musíte být plnoletí. Pokud je vám méně než 18 let, přineste prosím formulář pro nezletilé podepsaný zákonným zástupcem.</p></div>
     <form id="statementForm" name="prohlaseni-klienta" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="prohlaseni-klienta" /><p class="hidden"><label>Nechte prázdné <input name="bot-field" /></label></p>
-      <div class="fields"><label><span data-i18n="firstName">Jméno</span><input name="jmeno" autocomplete="given-name" required /></label><label><span data-i18n="lastName">Příjmení</span><input name="prijmeni" autocomplete="family-name" required /></label><label><span data-i18n="email">E-mail</span><input type="email" name="email" autocomplete="email" required /></label><label><span data-i18n="phone">Telefon</span><input type="tel" name="telefon" autocomplete="tel" required /></label><label><span data-i18n="birthDate">Datum narození</span><input type="date" name="datum_narozeni" required /></label><label><span data-i18n="placement">Umístění tetování</span><input name="umisteni_tetovani" required /></label><label><span data-i18n="today">Dnešní datum</span><input type="date" name="datum" id="today" required /></label><label><span data-i18n="artist">Tatérka</span><select name="taterka" required><option value="" data-i18n="chooseArtist">Vyberte tatérku</option><option value="sarka">Šárka Š. (Šárka.ink)</option><option value="jana-k">Jana K. (Ink.Art.by.Jana)</option><option value="jana-s">Jana S. (Jana_Slusarčíková_Ink)</option><option value="misa">Míša D. (Dowey.ink)</option><option value="bara">Bára T. (Vili.ink)</option><option value="verca">Verča B. (Vbaron.tattoo)</option><option value="monika">Monika N. (Monane_tattoo)</option><option value="karin">Karin V. (Varholy)</option><option value="karolina">Karolína R. (kaya_karolina_tattoo)</option></select></label></div>
+      <div class="fields"><label><span data-i18n="firstName">Jméno</span><input name="jmeno" autocomplete="given-name" required /></label><label><span data-i18n="lastName">Příjmení</span><input name="prijmeni" autocomplete="family-name" required /></label><label><span data-i18n="email">E-mail</span><input type="email" name="email" autocomplete="email" required /></label><label><span data-i18n="phone">Telefon</span><input type="tel" name="telefon" autocomplete="tel" required /></label><label><span data-i18n="birthDate">Datum narození</span><input type="date" name="datum_narozeni" required /></label><label><span data-i18n="placement">Umístění tetování</span><input name="umisteni_tetovani" required /></label><label><span data-i18n="today">Dnešní datum</span><input type="date" name="datum" id="today" required /></label><label><span data-i18n="artist">Tatérka</span><select name="taterka" required><option value="" data-i18n="chooseArtist">Vyberte tatérku</option><option value="sarka">Šárka Š. (Šárka.ink)</option><option value="jana-k">Jana K. (Ink.Art.by.Jana)</option><option value="jana-s">Jana S. (Jana_Slusarčíková_Ink)</option><option value="misa">Míša D. (Dowey.ink)</option><option value="verca">Verča B. (Vbaron.tattoo)</option><option value="monika">Monika N. (Monane_tattoo)</option><option value="karin">Karin V. (Varholy)</option><option value="karolina">Karolína R. (kaya_karolina_tattoo)</option></select></label></div>
+      <input type="hidden" name="jazyk" value="cs" />
+      <input type="hidden" name="verze_prohlaseni" value={declarationVersion} />
+      <section class="declaration" aria-label="Prohlášení / Declaration">
+        {(['cs', 'en'] as const).map((lang) => <div data-declaration-language={lang} lang={lang} hidden={lang !== 'cs'}>
+          <h2>{lang === 'cs' ? 'Čestné prohlášení k vytvoření tetování' : 'Tattoo consent form'}</h2>
+          {declaration[lang].map((paragraph) => <p>{paragraph}</p>)}
+          <div class="documentLinks">
+            <a href="/obchodni-podminky-2026.pdf" target="_blank" rel="noopener">{lang === 'cs' ? 'Obchodní podmínky (PDF)' : 'Terms and conditions (PDF, Czech)'}</a>
+            <a href="/reklamacni-rad-2026.pdf" target="_blank" rel="noopener">{lang === 'cs' ? 'Reklamační řád (PDF)' : 'Complaints procedure (PDF, Czech)'}</a>
+            <a href={lang === 'cs' ? '/pece-o-tetovani-2026.pdf' : '/pece-o-tetovani-2026-en.pdf'} target="_blank" rel="noopener">{lang === 'cs' ? 'Péče o tetování (PDF)' : 'Tattoo care (PDF)'}</a>
+          </div>
+        </div>)}
+      </section>
       <label class="consent"><input type="checkbox" name="prohlaseni" required /><span data-i18n="consent">Odesláním tohoto formuláře souhlasím s výše uvedeným a prohlašuji, že vyplněné údaje jsou pravdivé.</span></label><button type="submit" data-i18n="submit">Odeslat</button><p id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div><img class="contentBg" src="/tattoo-bg.jpeg" alt="" /></section>
@@ -19,9 +33,44 @@ import Layout from '../layouts/Layout.astro';
   document.querySelector('#today').value = new Date().toLocaleDateString('en-CA');
   const setAgeState = (adult) => { form.hidden = !adult; document.querySelector('#minorMessage').hidden = adult; };
   document.querySelectorAll('input[name="age"]').forEach((input) => input.addEventListener('change', () => setAgeState(input.value === 'yes')));
-  document.querySelector('#language').addEventListener('click', () => { language = language === 'cs' ? 'en' : 'cs'; document.documentElement.lang = language; document.querySelector('#language').textContent = language === 'cs' ? 'English' : 'Čeština'; document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = translations[language][element.dataset.i18n]; }); });
-  form.addEventListener('submit', async (event) => { event.preventDefault(); status.textContent = language === 'cs' ? 'Odesílám…' : 'Sending…'; const data = new FormData(form); try { const response = await fetch('/.netlify/functions/prohlaseni', { method: 'POST', body: data }); if (!response.ok) throw new Error(); fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() }); form.reset(); document.querySelector('#today').value = new Date().toLocaleDateString('en-CA'); status.textContent = language === 'cs' ? 'Děkujeme, prohlášení bylo odesláno.' : 'Thank you, your declaration was sent.'; } catch { status.textContent = language === 'cs' ? 'Formulář se nepodařilo odeslat. Zkuste to prosím znovu nebo nás kontaktujte e-mailem.' : 'We could not send the form. Please try again or contact us by email.'; } });
+  document.querySelector('#language').addEventListener('click', () => {
+    language = language === 'cs' ? 'en' : 'cs';
+    document.documentElement.lang = language;
+    document.querySelector('#language').textContent = language === 'cs' ? 'English' : 'Čeština';
+    document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = translations[language][element.dataset.i18n]; });
+    document.querySelectorAll('[data-declaration-language]').forEach((element) => { element.hidden = element.dataset.declarationLanguage !== language; });
+    form.querySelector('[name="jazyk"]').value = language;
+    form.querySelector('[name="prohlaseni"]').checked = false;
+    status.textContent = '';
+  });
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit.disabled) return;
+    submit.disabled = true;
+    status.textContent = language === 'cs' ? 'Odesílám…' : 'Sending…';
+    const data = new FormData(form);
+    try {
+      const response = await fetch('/.netlify/functions/prohlaseni', { method: 'POST', body: data });
+      if (!response.ok) throw new Error();
+      // Email delivery is authoritative; archive independently without an unhandled rejection.
+      void fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() }).catch(() => {});
+      form.reset();
+      form.querySelector('[name="jazyk"]').value = language;
+      document.querySelector('#today').value = new Date().toLocaleDateString('en-CA');
+      status.textContent = language === 'cs' ? 'Děkujeme, prohlášení bylo odesláno.' : 'Thank you, your declaration was sent.';
+    } catch {
+      status.textContent = language === 'cs' ? 'Formulář se nepodařilo odeslat. Zkuste to prosím znovu nebo nás kontaktujte e-mailem.' : 'We could not send the form. Please try again or contact us by email.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
 </script>
 <style>
-  .formContent { max-width: 720px; }.formLogo { display: block; max-width: 180px; margin: 0 auto 26px; }.formHeader { display: flex; justify-content: space-between; gap: 16px; align-items: start; }.language, form button { padding: 11px 18px; border: 0; background: var(--main-color); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }.language { background: var(--text-color); font-size: 15px; }.ageButtons { display: flex; gap: 12px; margin-top: 16px; }.ageOption { display: block; cursor: pointer; }.ageOption input { position: absolute; opacity: 0; }.ageOption span { display: block; padding: 11px 18px; border: 2px solid var(--text-color); color: var(--text-color); font-weight: 700; transition: background .2s, color .2s; }.ageOption input:checked + span { background: var(--main-color); border-color: var(--main-color); color: #fff; }.ageOption input:focus-visible + span { outline: 3px solid var(--text-color); outline-offset: 2px; }.minorMessage { margin-top: 20px; }.fields, form { display: grid; gap: 18px; margin-top: 28px; }.fields { grid-template-columns: repeat(2, 1fr); } label { display: grid; gap: 6px; font-weight: 700; } input, select { width: 100%; padding: 10px; border: 1px solid var(--text-color); background: #fff; font: inherit; font-weight: 400; }.consent { grid-template-columns: auto 1fr; align-items: start; font-weight: 400; }.consent input { width: auto; margin-top: 5px; }.hidden { display: none; } #formStatus { margin-top: 0; font-weight: 700; } @media (max-width: 560px) { .fields { grid-template-columns: 1fr; }.formHeader { flex-direction: column; }.language { margin-top: -20px; } }
+  form[hidden], [data-declaration-language][hidden] { display: none; }
+  .declaration { line-height: 1.65; padding: 24px 0; border-block: 1px solid var(--secondary-color); }
+  .declaration h2 { font-size: 22px; margin-bottom: 20px; }
+  .declaration p + p { margin-top: 18px; }
+  .documentLinks { display: grid; gap: 10px; margin-top: 24px; }
+  .formContent { max-width: 720px; }.formLogo { display: block; max-width: 180px; margin: 0 auto 26px; }.formHeader { display: flex; justify-content: space-between; gap: 16px; align-items: start; }.language, form button { padding: 11px 18px; border: 0; background: var(--main-color); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }.language { background: var(--text-color); font-size: 15px; }.ageButtons { display: flex; gap: 12px; margin-top: 16px; }.ageOption { display: block; cursor: pointer; }.ageOption input { position: absolute; width: auto; opacity: 0; }.ageOption span { display: block; padding: 11px 18px; border: 2px solid var(--text-color); color: var(--text-color); font-weight: 700; transition: background .2s, color .2s; }.ageOption input:checked + span { background: var(--main-color); border-color: var(--main-color); color: #fff; }.ageOption input:focus-visible + span { outline: 3px solid var(--text-color); outline-offset: 2px; }.minorMessage { margin-top: 20px; }.fields, form { display: grid; gap: 18px; margin-top: 28px; }.fields { grid-template-columns: repeat(2, 1fr); } label { display: grid; gap: 6px; font-weight: 700; } input, select { width: 100%; padding: 10px; border: 1px solid var(--text-color); background: #fff; font: inherit; font-weight: 400; }.consent { grid-template-columns: auto 1fr; align-items: start; font-weight: 400; }.consent input { width: auto; margin-top: 5px; }.hidden { display: none; } #formStatus { margin-top: 0; font-weight: 700; } @media (max-width: 560px) { .fields { grid-template-columns: 1fr; }.formHeader { flex-direction: column; }.language { margin-top: -20px; } }
 </style>

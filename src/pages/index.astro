@@ -4,7 +4,7 @@ import { tattooers } from '../data/site';
 ---
 
 <Layout title="Tady a Teď – tetovací studio Praha">
-  <section class="intro"><div class="introBg"></div></section>
+  <section class="intro" aria-label="Studio Tady a Teď"><img src="/intro-bg.jpeg" width="3508" height="1802" alt="Nápis Tady a Teď na stěně studia se sušenými květinami" fetchpriority="high" /></section>
   <section class="team">
     <div class="landingText">
       <h1 class="mainTitle">Tady a Teď</h1>
@@ -24,8 +24,8 @@ import { tattooers } from '../data/site';
 </Layout>
 
 <style>
-  .intro { height: 80vh; position: relative; z-index: -1; }
-  .introBg { position: fixed; inset: 0; background: url('/intro-bg.jpeg') center / cover no-repeat; }
+  .intro { padding-top: 90px; background: #bcb6aa; }
+  .intro img { display: block; width: 100%; height: auto; }
   .team { padding: 60px 30px; background: #fff; text-align: center; }
   .landingText { max-width: 860px; margin: 0 auto 64px; text-align: left; line-height: 1.55; }
   .landingText p + p { margin-top: 14px; }

@@ -1,10 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const items = [
-  ['Není mi 18 let, mohu mít tetování?', 'Tetujeme klienty od 15 let. Nezletilí potřebují písemný souhlas zákonného zástupce, případně musí přijít s ním.'],
-  ['Jak se stanovuje cena?', 'Cena závisí na motivu, velikosti, umístění, náročnosti i přípravě návrhu. Pro přesnou cenu nám napište.'],
-  ['Jak se starat o tetování?', 'Po dokončení vám tatérka předá podrobný návod. Tetování udržujte čisté, vyhněte se koupání a nechte jej v klidu zahojit.'],
-  ['Bolí tetování?', 'Bolest je velmi individuální a závisí na místě na těle, velikosti motivu i aktuálním stavu klienta.'],
-];
+import { frontmatter } from '../../content/faq/faq.md';
+const { items } = frontmatter;
 ---
-<Layout title="Tady a Teď – FAQ"><section class="section"><div class="content"><h1 class="title">FAQ</h1>{items.map(([question, answer]) => <div><h2 class="paragraphTitle">{question}</h2><p>{answer}</p></div>)}</div><img class="contentBg" src="/faq-bg.jpeg" alt="" /></section></Layout>
+<Layout title="Tady a Teď – FAQ"><section class="section"><div class="content"><h1 class="title">FAQ</h1>{items.map(({ question, answer }) => <div><h2 class="paragraphTitle">{question}</h2>{answer.trim().split(/\n\s*\n/).map((paragraph) => <p>{paragraph}</p>)}{question === 'Jak se starat o tetování?' && <p><a href="/pece-o-tetovani-2026.pdf">Podrobný návod: Péče o tetování (PDF)</a></p>}{question === 'Není mi 18 let, mohu mít tetování?' && <p><a href="/formular-pro-nezletile-2026.pdf">Formulář pro nezletilé (PDF)</a></p>}</div>)}</div><img class="contentBg" src="/faq-bg.jpeg" alt="" /></section></Layout>
