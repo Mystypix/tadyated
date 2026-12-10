@@ -2,10 +2,13 @@
 import Layout from '../../layouts/Layout.astro';
 import { tattooers } from '../../data/site';
 import { contentBg, responsiveImage } from '../../utils/image';
+import { placeholderStyle } from '../../utils/placeholder';
 
 export const getStaticPaths = () => tattooers.map((tattooer) => ({ params: { slug: tattooer.slug }, props: { tattooer } }));
 
 const { tattooer } = Astro.props;
+const portfolioStyles = await Promise.all(tattooer.portfolio.map((photo) => placeholderStyle(photo)));
+const detailStyle = await placeholderStyle(tattooer.photoDetail);
 const description = tattooer.bio.split(/\n+/)[0];
 const portfolioImage = (src: string) => responsiveImage(src, [320, 480, 640, 960], '(max-width: 560px) 50vw, (max-width: 980px) 33vw, 17vw');
 ---
@@ -16,9 +19,9 @@ const portfolioImage = (src: string) => responsiveImage(src, [320, 480, 640, 960
       <h1 class="title">{tattooer.name}</h1>
       <div class="bio">{tattooer.bio.split(/\n+/).map((paragraph) => <p>{paragraph}</p>)}</div>
       <p class="links"><a href={tattooer.instagram} target="_blank" rel="noreferrer">Instagram</a><a href={`mailto:${tattooer.email}`}>Napsat e-mail</a>{tattooer.website && <a href={tattooer.website} target="_blank" rel="noreferrer">Web</a>}</p>
-      <div class="portfolio">{tattooer.portfolio.map((photo) => <img {...portfolioImage(photo)} alt={`Ukázka z portfolia – ${tattooer.name}`} loading="lazy" decoding="async" />)}</div>
+      <div class="portfolio">{tattooer.portfolio.map((photo, index) => <img {...portfolioImage(photo)} style={portfolioStyles[index]} alt={`Ukázka z portfolia – ${tattooer.name}`} loading="lazy" decoding="async" />)}</div>
     </div>
-    <img class="contentBg" {...contentBg(tattooer.photoDetail)} alt={tattooer.name} decoding="async" />
+    <img class="contentBg" {...contentBg(tattooer.photoDetail)} style={detailStyle} alt={tattooer.name} decoding="async" />
   </section>
 </Layout>
 <style>

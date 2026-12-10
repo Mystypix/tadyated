@@ -2,13 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import { tattooers } from '../data/site';
 import { responsiveImage } from '../utils/image';
+import { placeholderStyle } from '../utils/placeholder';
 
 const intro = responsiveImage('/intro-2026-09-24.jpeg', [640, 960, 1280, 1920, 2560], '100vw');
+const introStyle = await placeholderStyle('/intro-2026-09-24.jpeg');
+const tileStyles = await Promise.all(tattooers.map((tattooer) => placeholderStyle(tattooer.photoIntro)));
 const tile = (src: string) => responsiveImage(src, [320, 480, 640, 960], '(max-width: 1025px) 50vw, 33vw');
 ---
 
 <Layout title="Tady a Teď – tetovací studio Praha">
-  <section class="intro" aria-label="Studio Tady a Teď"><img {...intro} width="3508" height="1802" alt="Nápis Tady a Teď na světlé stěně studia" fetchpriority="high" /></section>
+  <section class="intro" aria-label="Studio Tady a Teď"><img {...intro} style={introStyle} width="3508" height="1802" alt="Nápis Tady a Teď na světlé stěně studia" fetchpriority="high" /></section>
   <section class="team">
     <div class="landingText">
       <h1 class="mainTitle">Tady a Teď</h1>
@@ -17,9 +20,9 @@ const tile = (src: string) => responsiveImage(src, [320, 480, 640, 960], '(max-w
     </div>
     <h2 class="sectionTitle">Náš tým</h2>
     <div class="tattooers">
-      {tattooers.map((tattooer) => (
+      {tattooers.map((tattooer, index) => (
         <a class="tattooer" href={`/taterky/${tattooer.slug}`}>
-          <span class="tattooerImageWrapper"><img class="tattooerImage" {...tile(tattooer.photoIntro)} alt={`Tatérka ${tattooer.name}`} loading="lazy" decoding="async" /></span>
+          <span class="tattooerImageWrapper"><img class="tattooerImage" {...tile(tattooer.photoIntro)} style={tileStyles[index]} alt={`Tatérka ${tattooer.name}`} loading="lazy" decoding="async" /></span>
           <span class="tattooerInfo"><strong>{tattooer.name}</strong><span class="tattooerLink">Portfolio</span></span>
         </a>
       ))}
