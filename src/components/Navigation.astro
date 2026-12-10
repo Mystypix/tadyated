@@ -1,16 +1,16 @@
 ---
-    const pathname = new URL(Astro.request.url).pathname; 
-    const currentPath = pathname.slice(1);
+    import { imageUrl } from '../utils/image';
+    const currentPath = Astro.url.pathname.replace(/^\/|\/$/g, '');
 ---
 
 <nav class="nav">
-    <a class="logo" href="/"><img alt="Logo" class="logoImg" src="/logo.png" /></a>
+    <a class="logo" href="/"><img alt="Tady a Teď" class="logoImg" src={imageUrl('/logo.png', 200)} width="94" height="80" /></a>
     <div class="toggleMenu">
         <input id="hamburgerInput" type="checkbox" />
         <div class="hamburger"></div>
         <div class="navLinks">
             <a class={currentPath === "o-nas" ? "navLink active" : "navLink"} href="/o-nas">O nás</a>
-            <a class={currentPath === "" ? "navLink active" : "navLink"} href="/">Tatérky</a>
+            <a class={currentPath === "" || currentPath.startsWith("taterky") ? "navLink active" : "navLink"} href="/">Tatérky</a>
             <a class={currentPath === "tetovani" ? "navLink active" : "navLink"} href="/tetovani">Tetování</a>
             <a class={currentPath === "faq" ? "navLink active" : "navLink"} href="/faq">FAQ</a>
             <a class={currentPath === "kontakt" ? "navLink active" : "navLink"} href="/kontakt">Kontakt</a>
@@ -208,3 +208,10 @@
         }
     }
 </style>
+<script>
+    // Po odscrollování dostane hlavička plné pozadí, aby byla čitelná nad fotkami.
+    const nav = document.querySelector('.nav');
+    const updateNav = () => nav?.classList.toggle('scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+</script>

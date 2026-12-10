@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { contentBg } from '../utils/image';
 import FileLink from '../components/FileLink.astro';
 const steps = [
   ['Rezervace vašeho okamžiku', 'Každé tetování začíná myšlenkou. Po odeslání poptávky na tetovanited@gmail.com vás spojíme s vhodnou tatérkou a společně doladíte motiv, velikost, umístění i termín.'],
@@ -13,7 +14,7 @@ const steps = [
     {steps.map(([step, text]) => <div><h2 class="paragraphTitle">{step}</h2><p>{text}</p></div>)}
     <h2 class="paragraphTitle">Smluvní podmínky a ke stažení</h2>
     <div class="fileLinks"><FileLink href="/reklamacni-rad-2026.pdf" text="Reklamační řád" /><FileLink href="/obchodni-podminky-2026.pdf" text="Obchodní podmínky" /><FileLink href="/formular-pro-nezletile-2026.pdf" text="Formulář pro nezletilé" /><FileLink href="/cestne-prohlaseni-2026.pdf" text="Čestné prohlášení k vytvoření tetování" /><FileLink href="/pece-o-tetovani-2026.pdf" text="Péče o tetování" /><FileLink href="/cestne-prohlaseni-2026-en.pdf" text="Čestné prohlášení k vytvoření tetování (EN)" /><FileLink href="/pece-o-tetovani-2026-en.pdf" text="Péče o tetování (EN)" /></div>
-  </div><img class="contentBg" src="/tattoo-bg.jpeg" alt="" /></section>
+  </div><img class="contentBg" {...contentBg('/tattoo-bg.jpeg')} alt="" decoding="async" /></section>
 </Layout>
 <style>
   .fileLinks { display: flex; flex-direction: column; gap: 10px; }

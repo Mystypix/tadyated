@@ -1,14 +1,10 @@
 import { defineConfig } from 'astro/config';
-import partytown from '@astrojs/partytown';
-
 import netlify from '@astrojs/netlify';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [partytown({ config: { forward: ['dataLayer.push'] } })],
-  output: 'server',
+  site: 'https://tetovanited.cz',
+  // Stránky se generují při buildu a Netlify je posílá rovnou z CDN.
+  output: 'static',
   adapter: netlify(),
-  client: {
-    module: 'esm'
-  }
 });

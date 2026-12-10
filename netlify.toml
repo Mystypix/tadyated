@@ -3,6 +3,11 @@
   to = "https://tetovanited.cz/:splat"
   status = 301
   force = true
+[[redirects]]
+  from = "/taterky/jana"
+  to = "/"
+  status = 301
+
 [build]
   functions = "netlify/functions"
 

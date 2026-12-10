@@ -1,10 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { tattooers } from '../data/site';
+import { responsiveImage } from '../utils/image';
+
+const intro = responsiveImage('/intro-2026-09-24.jpeg', [640, 960, 1280, 1920, 2560], '100vw');
+const tile = (src: string) => responsiveImage(src, [320, 480, 640, 960], '(max-width: 1025px) 50vw, 33vw');
 ---
 
 <Layout title="Tady a Teď – tetovací studio Praha">
-  <section class="intro" aria-label="Studio Tady a Teď"><img src="/intro-2026-09-24.jpeg" width="3508" height="1802" alt="Nápis Tady a Teď na světlé stěně studia" fetchpriority="high" /></section>
+  <section class="intro" aria-label="Studio Tady a Teď"><img {...intro} width="3508" height="1802" alt="Nápis Tady a Teď na světlé stěně studia" fetchpriority="high" /></section>
   <section class="team">
     <div class="landingText">
       <h1 class="mainTitle">Tady a Teď</h1>
@@ -14,10 +18,10 @@ import { tattooers } from '../data/site';
     <h2 class="sectionTitle">Náš tým</h2>
     <div class="tattooers">
       {tattooers.map((tattooer) => (
-        <article class="tattooer">
-          <a class="tattooerImageWrapper" href={`/taterky/${tattooer.slug}`}><img class="tattooerImage" src={tattooer.photoIntro} alt={`Tetování od ${tattooer.name}`} /></a>
-          <div class="tattooerInfo"><strong>{tattooer.name}</strong><a href={`/taterky/${tattooer.slug}`}>Portfolio</a></div>
-        </article>
+        <a class="tattooer" href={`/taterky/${tattooer.slug}`}>
+          <span class="tattooerImageWrapper"><img class="tattooerImage" {...tile(tattooer.photoIntro)} alt={`Tatérka ${tattooer.name}`} loading="lazy" decoding="async" /></span>
+          <span class="tattooerInfo"><strong>{tattooer.name}</strong><span class="tattooerLink">Portfolio</span></span>
+        </a>
       ))}
     </div>
   </section>
@@ -31,13 +35,14 @@ import { tattooers } from '../data/site';
   .landingText p + p { margin-top: 14px; }
   .mainTitle { margin-bottom: 24px; font-size: 48px; }
   .sectionTitle { margin-bottom: 40px; font-size: 30px; }
-  .tattooers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .tattooer { display: flex; flex-direction: column; height: 450px; overflow: hidden; }
-  .tattooerImageWrapper { flex: 1; overflow: hidden; }
-  .tattooerImage { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+  .tattooers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1280px; margin: 0 auto; }
+  .tattooer { display: flex; flex-direction: column; overflow: hidden; color: var(--text-color); text-decoration: none; }
+  .tattooerImageWrapper { display: block; aspect-ratio: 4 / 5; overflow: hidden; }
+  .tattooerImage { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
   .tattooer:hover .tattooerImage { transform: scale(1.05); }
-  .tattooerInfo { display: flex; justify-content: space-between; gap: 12px; padding: 11px 15px; background: var(--secondary-color); }
-  .tattooerInfo a { color: var(--text-color); font-size: 15px; }
+  .tattooerInfo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 15px; background: var(--secondary-color); text-align: left; }
+  .tattooerLink { color: var(--main-color); font-size: 15px; text-decoration: underline; }
+  .tattooer:hover .tattooerLink { text-decoration: none; }
   @media (max-width: 1025px) { .tattooers { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .tattooers { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .team { padding: 40px 15px; } .tattooers { gap: 12px; } .tattooerInfo { flex-direction: column; gap: 2px; padding: 10px 12px; } }
 </style>

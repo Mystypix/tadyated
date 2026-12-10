@@ -1,10 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { contentBg, imageUrl } from '../utils/image';
 import { declaration, declarationVersion } from '../data/declaration.mjs';
 ---
 <Layout title="Tady a Teď – Prohlášení klienta">
   <section class="section"><div class="content formContent">
-    <img class="formLogo" src="/logo.png" alt="Tady a Teď" />
+    <img class="formLogo" src={imageUrl('/logo.png', 400)} alt="Tady a Teď" width="180" height="154" />
     <div class="formHeader"><h1 class="title" data-i18n="title">Prohlášení klienta</h1><button class="language" id="language" type="button">English</button></div>
     <div id="ageGate"><p data-i18n="ageQuestion">Je vám 18 let nebo více?</p><div class="ageButtons" role="radiogroup"><label class="ageOption"><input type="radio" name="age" value="yes" checked /><span data-i18n="yes">Ano, je mi 18+</span></label><label class="ageOption"><input type="radio" name="age" value="no" /><span data-i18n="no">Ne</span></label></div><p class="minorMessage" id="minorMessage" hidden data-i18n="minorMessage">Pro elektronické prohlášení musíte být plnoletí. Pokud je vám méně než 18 let, přineste prosím formulář pro nezletilé podepsaný zákonným zástupcem.</p></div>
     <form id="statementForm" name="prohlaseni-klienta" method="POST" data-netlify="true" netlify-honeypot="bot-field">
@@ -25,7 +26,7 @@ import { declaration, declarationVersion } from '../data/declaration.mjs';
       </section>
       <label class="consent"><input type="checkbox" name="prohlaseni" required /><span data-i18n="consent">Odesláním tohoto formuláře souhlasím s výše uvedeným a prohlašuji, že vyplněné údaje jsou pravdivé.</span></label><button type="submit" data-i18n="submit">Odeslat</button><p id="formStatus" role="status" aria-live="polite"></p>
     </form>
-  </div><img class="contentBg" src="/tattoo-bg.jpeg" alt="" /></section>
+  </div><img class="contentBg" {...contentBg('/tattoo-bg.jpeg')} alt="" decoding="async" /></section>
 </Layout>
 <script>
   const translations = { cs: { title: 'Prohlášení klienta', ageQuestion: 'Je vám 18 let nebo více?', yes: 'Ano, je mi 18+', no: 'Ne', minorMessage: 'Pro elektronické prohlášení musíte být plnoletí. Pokud je vám méně než 18 let, přineste prosím formulář pro nezletilé podepsaný zákonným zástupcem.', firstName: 'Jméno', lastName: 'Příjmení', email: 'E-mail', phone: 'Telefon', birthDate: 'Datum narození', placement: 'Umístění tetování', today: 'Dnešní datum', artist: 'Tatérka', chooseArtist: 'Vyberte tatérku', consent: 'Odesláním tohoto formuláře souhlasím s výše uvedeným a prohlašuji, že vyplněné údaje jsou pravdivé.', submit: 'Odeslat' }, en: { title: 'Client declaration', ageQuestion: 'Are you 18 years old or older?', yes: 'Yes, I am 18+', no: 'No', minorMessage: 'You must be of legal age to use the electronic declaration. If you are under 18, please bring the minor consent form signed by your legal guardian.', firstName: 'First name', lastName: 'Last name', email: 'Email', phone: 'Phone', birthDate: 'Date of birth', placement: 'Tattoo placement', today: 'Today’s date', artist: 'Tattoo artist', chooseArtist: 'Choose an artist', consent: 'By submitting this form, I agree with the above and declare that the information I provided is true.', submit: 'Submit' } };
