@@ -2,7 +2,6 @@ import { declaration, declarationVersion } from '../../src/data/declaration.mjs'
 
 const artists = {
   sarka: { name: 'Šárka Š. (Šárka.ink)', email: 'sarkasskv@gmail.com' },
-  'jana-k': { name: 'Jana K. (Ink.Art.by.Jana)', email: 'janicka.kaminska@gmail.com' },
   'jana-s': { name: 'Jana S. (Jana_Slusarčíková_Ink)', email: 'jslusarcikova@gmail.com' },
   misa: { name: 'Míša D. (Dowey.ink)', email: 'dovjakovamichaela@gmail.com' },
   verca: { name: 'Verča B. (Vbaron.tattoo)', email: 'vercabaronova@seznam.cz' },
